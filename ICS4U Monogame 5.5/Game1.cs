@@ -92,7 +92,7 @@ namespace ICS4U_Monogame_5._5
             // COLOUR CHANGER
             
             if (keyboardState.IsKeyDown(Keys.D1) && prevKeyboardState != keyboardState)
-                particleEngine.BaseColor = Color.Blue;
+                particleEngine.BaseColor = Color.Blue;  
             else if (keyboardState.IsKeyDown(Keys.D2) && prevKeyboardState != keyboardState)
                 particleEngine.BaseColor = Color.Red;
             else if (keyboardState.IsKeyDown(Keys.D3) && prevKeyboardState != keyboardState)
