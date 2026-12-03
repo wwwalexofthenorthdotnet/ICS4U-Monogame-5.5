@@ -346,6 +346,8 @@ namespace ICS4U_Monogame_5._5
 
 
                 particleEngine.Angle = 0;
+
+                particleEngine.DoGravity = false;
             }
 
             if (keyboardState.IsKeyDown(Keys.NumPad1) && prevKeyboardState != keyboardState)
@@ -368,6 +370,7 @@ namespace ICS4U_Monogame_5._5
                 particleEngine.SpreadAngle = 0;
                 particleEngine.Speed = 5;
 
+                particleEngine.DoGravity = false;
 
             }
 

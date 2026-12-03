@@ -28,10 +28,10 @@ namespace ICS4U_Monogame_5._5
         private bool _fadeOut;
         private bool _doGrow;
         private bool _doShrink;
+        private bool _doGravity;
 
 
-
-        public Particle(Texture2D texture, Vector2 position, Vector2 velocity, float angle, float angularVelocity, Color baseColor, Color secondaryColor, int size, int TTL, bool fadeOut, bool doGrow, bool doShrink)
+        public Particle(Texture2D texture, Vector2 position, Vector2 velocity, float angle, float angularVelocity, Color baseColor, Color secondaryColor, int size, int TTL, bool fadeOut, bool doGrow, bool doShrink, bool doGravity)
         {
             _texture = texture;
             _position = position;
@@ -48,6 +48,7 @@ namespace ICS4U_Monogame_5._5
             _doShrink = doShrink;
             _opacity = 1f;
             _initialTTL = TTL;
+            _doGravity = doGravity;
         }
 
         public bool Dead
@@ -60,6 +61,8 @@ namespace ICS4U_Monogame_5._5
 
         public void Update()
         {
+            if (_doGravity)
+                _velocity.Y += 0.2f;
             _position += _velocity;
             _angle += _angularVelocity;
             _rect.Location = _position.ToPoint();
